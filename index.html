@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Royal Bites — The Art of Fine Dining | Luxury Restaurant Concept</title>
+<meta name="description" content="Royal Bites is a fictional luxury restaurant concept pairing contemporary European technique with modern Indian hospitality. Explore the menu, gallery and a demonstration reservation experience.">
+<meta name="theme-color" content="#211A16">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Royal Bites — The Art of Fine Dining">
+<meta property="og:description" content="A fictional luxury hospitality concept: European technique, Indian warmth, one unhurried table.">
+<meta property="og:image" content="https://images.pexels.com/photos/5491046/pexels-photo-5491046.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23211A16'/%3E%3Cpath d='M32 8l5 5-5 5-5-5z' fill='%23C8AA79'/%3E%3Ctext x='32' y='51' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23C8AA79'%3ER%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" fetchpriority="high"
+  imagesrcset="https://images.pexels.com/photos/5491046/pexels-photo-5491046.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w, https://images.pexels.com/photos/5491046/pexels-photo-5491046.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w, https://images.pexels.com/photos/5491046/pexels-photo-5491046.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920 1920w"
+  imagesizes="100vw">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* ==========================================================================
+   ROYAL BITES — Design system
+   1. Tokens  2. Base  3. Components  4. Sections  5. Utilities / motion
+   ========================================================================== */
+
+/* 1. TOKENS ---------------------------------------------------------------- */
+:root{
+  --ivory:#F7F4ED; --espresso:#211A16; --chocolate:#382820; --champagne:#C8AA79;
+  --olive:#73765B; --beige:#E9E1D4; --white:#FFFFFF;
+  /* derived tones for accessible text contrast */
+  --gold-ink:#735A2D;      /* champagne, darkened for text on light backgrounds (5.9:1 on ivory, 5.0:1 on beige) */
+  --muted:#5E5249;         /* secondary text on light backgrounds */
+  --muted-dark:#D3C9B9;    /* secondary text on dark backgrounds */
+  --line:rgba(33,26,22,.16);
+  --line-dark:rgba(247,244,237,.16);
+  --err:#A3302A; --veg:#2F7D4F;
+
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --hh:68px;                 /* header height */
+  --ann:38px;                /* announcement bar height */
+  --pad:clamp(1.25rem,5vw,2.5rem);
+  --section:clamp(4.5rem,11vw,9rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --focus:var(--gold-ink);
+}
+@media (min-width:1100px){ :root{ --hh:84px; } }
+
+/* 2. BASE ------------------------------------------------------------------ */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:calc(var(--hh) + 8px); }
+body{
+  margin:0; font-family:var(--sans); font-size:1rem; line-height:1.7; color:var(--espresso);
+  background:var(--ivory); overflow-x:hidden; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+body.lock{ overflow:hidden; }
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button,input,select,textarea{ font:inherit; color:inherit; }
+button{ cursor:pointer; }
+ul,ol{ margin:0; padding:0; list-style:none; }
+h1,h2,h3,h4,p,figure,dl,dd{ margin:0; }
+[hidden]{ display:none !important; }
+
+:focus{ outline:none; }
+:focus-visible{ outline:2px solid var(--focus); outline-offset:3px; }
+.on-dark{ --focus:var(--champagne); }
+
+.skip-link{
+  position:absolute; left:1rem; top:-4rem; z-index:300; background:var(--champagne); color:var(--espresso);
+  padding:.8rem 1.2rem; font-weight:500; transition:top .2s;
+}
+.skip-link:focus{ top:1rem; }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+.wrap{ width:min(100% - 2*var(--pad), 1240px); margin-inline:auto; }
+.section{ padding-block:var(--section); position:relative; }
+.on-dark{ background:var(--espresso); color:var(--ivory); }
+.on-choc{ background:var(--chocolate); color:var(--ivory); }
+.on-beige{ background:var(--beige); }
+
+/* Typography */
+.eyebrow{
+  display:inline-flex; align-items:center; gap:.85rem; margin-bottom:1.25rem;
+  font-size:.72rem; font-weight:500; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-ink);
+}
+.eyebrow::before{ content:""; flex:none; width:2rem; height:1px; background:currentColor; }
+.on-dark .eyebrow,.on-choc .eyebrow,.hero .eyebrow{ color:var(--champagne); }
+
+.h2{
+  font-family:var(--serif); font-weight:500; font-size:clamp(2.15rem,7.2vw,3.9rem);
+  line-height:1.04; letter-spacing:-.01em; margin-bottom:1.35rem; text-wrap:balance;
+}
+.h2 em{ font-style:italic; font-weight:500; color:var(--gold-ink); }
+.on-dark .h2 em,.on-choc .h2 em{ color:var(--champagne); }
+.lead{ font-size:clamp(1.02rem,2.5vw,1.2rem); color:var(--muted); max-width:36rem; }
+.on-dark .lead,.on-choc .lead,.on-dark p,.on-choc p{ color:var(--muted-dark); }
+.prose p + p{ margin-top:1.1rem; }
+.prose p{ color:var(--muted); }
+.on-choc .prose p,.on-dark .prose p{ color:var(--muted-dark); }
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.8rem; min-height:52px; padding:.85rem 1.9rem;
+  font-family:var(--sans); font-size:.74rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; text-align:center;
+  border:1px solid transparent; border-radius:0; transition:background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease);
+}
+.btn .arr{ transition:transform .35s var(--ease); }
+.btn:hover .arr{ transform:translateX(4px); }
+.btn-gold{ background:var(--champagne); color:var(--espresso); border-color:var(--champagne); }
+.btn-gold:hover{ background:var(--ivory); border-color:var(--ivory); }
+.btn-light{ border-color:rgba(247,244,237,.55); color:var(--ivory); }
+.btn-light:hover{ background:var(--ivory); color:var(--espresso); border-color:var(--ivory); }
+.btn-dark{ background:var(--espresso); color:var(--ivory); border-color:var(--espresso); }
+.btn-dark:hover{ background:var(--chocolate); border-color:var(--chocolate); }
+.btn-dark:disabled{ opacity:.6; cursor:progress; }
+.btn-line{ border-color:var(--espresso); color:var(--espresso); }
+.btn-line:hover{ background:var(--espresso); color:var(--ivory); }
+.link-arrow{
+  display:inline-flex; align-items:center; gap:.6rem; min-height:44px; font-size:.72rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold-ink); border-bottom:1px solid currentColor; padding-bottom:2px;
+}
+.on-dark .link-arrow{ color:var(--champagne); }
+
+/* Image treatment: .media wraps every photograph (stable box, graceful fallback) */
+.media{ position:relative; overflow:hidden; background:linear-gradient(135deg,#d8ccb7,#ebe3d6); }
+.on-dark .media,.on-choc .media{ background:linear-gradient(135deg,#2c221c,#3a2d25); }
+.media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.1s var(--ease), opacity .4s; }
+.media.img-fail{ background:linear-gradient(135deg,var(--chocolate),var(--espresso)); }
+.media.img-fail img{ opacity:0; }
+.media.img-fail::after{
+  content:"R"; position:absolute; inset:0; display:grid; place-items:center;
+  font-family:var(--serif); font-size:clamp(1.6rem,6vw,3rem); color:var(--champagne); opacity:.55;
+}
+.arch{ border-radius:999px 999px 0 0; }
+
+/* 3. HEADER / NAV ---------------------------------------------------------- */
+.announce{
+  min-height:var(--ann); display:flex; align-items:center; justify-content:center; padding:.4rem var(--pad);
+  background:var(--chocolate); color:var(--ivory); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; text-align:center; line-height:1.4;
+}
+.announce b{ color:var(--champagne); font-weight:500; }
+.announce .more{ display:none; }
+@media (min-width:700px){ .announce .more{ display:inline; } .announce{ font-size:.72rem; } }
+
+.site-header{ position:sticky; top:0; z-index:100; color:var(--ivory); transition:background-color .4s, box-shadow .4s; }
+.site-header.is-solid,.site-header.menu-open{ background:rgba(33,26,22,.97); box-shadow:0 1px 0 rgba(200,170,121,.2); }
+.header-inner{ height:var(--hh); width:min(100% - 2*var(--pad), 1400px); margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+
+.wordmark{ position:relative; z-index:2; display:inline-flex; flex-direction:column; align-items:center; min-height:44px; justify-content:center; }
+.wm-name{ display:inline-flex; align-items:center; font-family:var(--serif); font-weight:600; font-size:clamp(1.1rem,5vw,1.5rem); letter-spacing:.28em; text-transform:uppercase; line-height:1; margin-right:-.28em; }
+.wm-gem{ width:.36em; height:.36em; background:var(--champagne); transform:rotate(45deg); margin:0 .85em 0 .6em; flex:none; }
+.wm-tag{ display:none; margin-top:.5rem; font-size:.52rem; letter-spacing:.42em; text-transform:uppercase; color:var(--champagne); line-height:1; margin-right:-.42em; }
+@media (min-width:400px){ .wm-tag{ display:block; } }
+
+.nav-toggle{
+  position:relative; z-index:2; width:48px; height:48px; display:grid; place-items:center; padding:0;
+  background:transparent; border:1px solid rgba(247,244,237,.28); color:var(--ivory);
+}
+.nav-toggle span,.nav-toggle span::before{ display:block; width:20px; height:1.5px; background:currentColor; transition:transform .35s var(--ease), background-color .2s; }
+.nav-toggle span{ position:relative; }
+.nav-toggle span::before{ content:""; position:absolute; left:0; top:-7px; width:20px; }
+.nav-toggle span::after{ content:""; position:absolute; left:0; top:7px; width:20px; height:1.5px; background:currentColor; transition:transform .35s var(--ease), opacity .2s; }
+.menu-open .nav-toggle span{ background:transparent; }
+.menu-open .nav-toggle span::before{ transform:translateY(7px) rotate(45deg); }
+.menu-open .nav-toggle span::after{ transform:translateY(-7px) rotate(-45deg); }
+
+/* Mobile panel (default) */
+.nav-panel{
+  position:fixed; inset:0; z-index:1; display:flex; flex-direction:column; justify-content:space-between; gap:2rem;
+  padding:calc(var(--hh) + 1.25rem) var(--pad) max(2rem, env(safe-area-inset-bottom)); overflow-y:auto; background:var(--espresso);
+  opacity:0; visibility:hidden; transform:translateY(-10px);
+  transition:opacity .35s var(--ease), transform .35s var(--ease), visibility 0s linear .35s;
+}
+.menu-open .nav-panel{ opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+.nav-list{ counter-reset:nav; }
+.nav-list a{
+  counter-increment:nav; display:flex; align-items:baseline; gap:1rem; padding:.5rem 0; min-height:48px;
+  font-family:var(--serif); font-size:clamp(1.65rem,7.5vw,2.3rem); line-height:1.2; border-bottom:1px solid var(--line-dark); color:var(--ivory);
+}
+.nav-list a::before{ content:"0" counter(nav); font-family:var(--sans); font-size:.68rem; letter-spacing:.2em; color:var(--champagne); min-width:1.6rem; }
+.nav-list a.is-active{ color:var(--champagne); }
+.nav-extra{ font-size:.82rem; color:var(--muted-dark); }
+.nav-extra p + p{ margin-top:.2rem; }
+@media (max-height:520px){ .nav-list a{ font-size:1.4rem; min-height:42px; padding:.25rem 0; } }
+
+/* Desktop nav */
+@media (min-width:1100px){
+  .nav-toggle{ display:none; }
+  .nav-panel{ position:static; inset:auto; z-index:auto; display:block; padding:0; overflow:visible; background:none; opacity:1; visibility:visible; transform:none; transition:none; }
+  .nav-extra{ display:none; }
+  .nav-list{ display:flex; align-items:center; gap:1.5rem; }
+  .nav-list a{
+    position:relative; display:inline-flex; min-height:44px; align-items:center; padding:.4rem 0; border:0;
+    font-family:var(--sans); font-size:.7rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--ivory);
+  }
+  .nav-list a::before{ display:none; }
+  .nav-list a:not(.nav-cta)::after{
+    content:""; position:absolute; left:0; right:0; bottom:.45rem; height:1px; background:var(--champagne);
+    transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease);
+  }
+  .nav-list a:not(.nav-cta):hover::after,.nav-list a.is-active:not(.nav-cta)::after{ transform:scaleX(1); }
+  .nav-list a.is-active{ color:var(--champagne); }
+  .nav-list a.nav-cta{ padding:.4rem 1.15rem; border:1px solid var(--champagne); margin-left:.5rem; color:var(--champagne); transition:background-color .35s, color .35s; }
+  .nav-list a.nav-cta:hover,.nav-list a.nav-cta.is-active{ background:var(--champagne); color:var(--espresso); }
+}
+@media (min-width:1300px){ .nav-list{ gap:2rem; } .nav-list a{ font-size:.72rem; } }
+
+/* No-JavaScript fallback: static nav row */
+html:not(.js) .nav-toggle{ display:none; }
+html:not(.js) .site-header{ position:relative; background:var(--espresso); }
+html:not(.js) .header-inner{ height:auto; flex-wrap:wrap; padding-block:.75rem; }
+html:not(.js) .nav-panel{ position:static; display:block; padding:0; opacity:1; visibility:visible; transform:none; background:none; overflow:visible; }
+html:not(.js) .nav-list{ display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+html:not(.js) .nav-list a{ font-family:var(--sans); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; border:0; min-height:44px; }
+html:not(.js) .nav-list a::before,html:not(.js) .nav-extra{ display:none; }
+html:not(.js) .hero{ margin-top:0; }
+
+/* 4. SECTIONS -------------------------------------------------------------- */
+
+/* Hero */
+.hero{
+  position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:flex-end; color:var(--ivory);
+  margin-top:calc(var(--hh) * -1); background:var(--espresso);
+  min-height:560px; min-height:max(560px, min(calc(100vh - var(--ann)), 980px));
+  min-height:max(560px, min(calc(100svh - var(--ann)), 980px));
+}
+.hero:focus,#main:focus{ outline:none; }
+.hero-media{ position:absolute; inset:0; z-index:-2; }
+.hero-media img{ width:100%; height:100%; object-fit:cover; object-position:50% 45%; animation:settle 2.8s var(--ease) both; }
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(180deg, rgba(33,26,22,.62) 0%, rgba(33,26,22,.18) 28%, rgba(33,26,22,.55) 60%, rgba(33,26,22,.95) 100%),
+    linear-gradient(90deg, rgba(33,26,22,.55) 0%, rgba(33,26,22,0) 75%);
+}
+.hero-inner{ width:min(100% - 2*var(--pad), 1240px); margin-inline:auto; padding:calc(var(--hh) + 3.5rem) 0 clamp(2rem,5vw,3.5rem); }
+.hero h1{
+  font-family:var(--serif); font-weight:500; font-size:clamp(2.6rem,11.4vw,6.8rem); line-height:.98; letter-spacing:-.015em; text-wrap:balance;
+  margin-bottom:1.5rem; animation:rise 1.1s var(--ease) .25s both;
+}
+.hero h1 span{ display:block; }
+.hero h1 .ital{ font-style:italic; font-weight:400; color:var(--champagne); }
+.hero .eyebrow{ animation:rise 1s var(--ease) .1s both; }
+.hero-copy{ max-width:32rem; font-size:clamp(1.02rem,2.6vw,1.2rem); color:#E8E0D2; margin-bottom:2.2rem; animation:rise 1.1s var(--ease) .45s both; }
+.hero-actions{ display:flex; flex-direction:column; gap:.85rem; max-width:22rem; animation:rise 1.1s var(--ease) .6s both; }
+.hero-foot{
+  display:flex; justify-content:space-between; align-items:center; gap:1.5rem; margin-top:clamp(2.2rem,6vw,4rem); padding-top:1.1rem;
+  border-top:1px solid rgba(247,244,237,.22); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:#E8E0D2; animation:rise 1.1s var(--ease) .8s both;
+}
+.scroll-cue{ display:none; align-items:center; gap:.9rem; }
+.scroll-cue::after{ content:""; width:1px; height:2.2rem; background:linear-gradient(var(--champagne),transparent); animation:cue 2s ease-in-out infinite; transform-origin:top; }
+@media (min-width:520px){ .hero-actions{ flex-direction:row; max-width:none; } }
+@media (min-width:700px){ .scroll-cue{ display:inline-flex; } }
+@keyframes settle{ from{ transform:scale(1.1); } to{ transform:scale(1); } }
+@keyframes rise{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:none; } }
+@keyframes cue{ 0%{ transform:scaleY(0); } 50%{ transform:scaleY(1); } 100%{ transform:scaleY(1); opacity:0; } }
+
+/* Philosophy / intro */
+.intro-grid{ display:grid; gap:3.5rem; }
+.principles{ margin-top:2.5rem; border-top:1px solid var(--line); }
+.principles li{ display:grid; grid-template-columns:3rem 1fr; gap:.5rem 1rem; padding:1.4rem 0; border-bottom:1px solid var(--line); }
+.principles .n{ font-family:var(--serif); font-style:italic; font-size:1.5rem; line-height:1.2; color:var(--gold-ink); }
+.principles h3{ font-family:var(--serif); font-weight:600; font-size:1.5rem; line-height:1.2; margin-bottom:.3rem; }
+.principles p{ color:var(--muted); font-size:.98rem; }
+.intro-art{ position:relative; padding-bottom:16%; }
+.intro-art .main{ width:80%; margin-left:auto; aspect-ratio:4/5; }
+.intro-art .small{ position:absolute; left:0; bottom:0; width:46%; aspect-ratio:1; border:clamp(6px,1.6vw,10px) solid var(--ivory); }
+.fig{ margin-top:.9rem; width:80%; margin-left:auto; font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+.fig b{ color:var(--gold-ink); font-weight:500; margin-right:.5rem; }
+@media (min-width:900px){
+  .intro-grid{ grid-template-columns:1fr 1fr; gap:clamp(4rem,8vw,8rem); align-items:center; }
+  .intro-art{ order:-1; }
+}
+
+/* Story */
+.story{ padding:0; }
+.story-grid{ display:grid; }
+.story-visual{ aspect-ratio:4/5; max-height:80svh; width:100%; }
+.story-text{ padding:var(--section) var(--pad); width:min(100%, 640px); margin-inline:auto; }
+.movements{ margin-top:2.5rem; border-top:1px solid var(--line-dark); }
+.movements li{ display:grid; grid-template-columns:3rem 1fr; gap:.4rem 1rem; padding:1.25rem 0; border-bottom:1px solid var(--line-dark); }
+.movements .n{ font-family:var(--serif); font-style:italic; font-size:1.45rem; line-height:1.2; color:var(--champagne); }
+.movements h3{ font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.2; margin-bottom:.2rem; }
+.movements p{ font-size:.96rem; }
+.quote{ margin-top:2.5rem; font-family:var(--serif); font-style:italic; font-size:clamp(1.3rem,3.6vw,1.7rem); line-height:1.35; color:var(--ivory); padding-left:1.25rem; border-left:2px solid var(--champagne); }
+@media (min-width:900px){
+  .story-grid{ grid-template-columns:1fr 1fr; align-items:stretch; }
+  .story-visual{ aspect-ratio:auto; max-height:none; min-height:720px; height:100%; }
+  .story-text{ margin:0; padding:var(--section) clamp(2rem,6vw,6rem); align-self:center; width:100%; max-width:720px; }
+}
+
+/* Experience */
+.sec-head{ display:grid; gap:1rem 4rem; margin-bottom:clamp(2.5rem,6vw,5rem); }
+@media (min-width:900px){ .sec-head.split{ grid-template-columns:1.1fr .9fr; align-items:end; } .sec-head.split .h2{ margin-bottom:0; } }
+.exp-grid{ display:grid; gap:3rem; }
+.exp .media{ aspect-ratio:4/3; }
+.exp-num{ display:block; font-family:var(--serif); font-style:italic; color:var(--gold-ink); font-size:1.4rem; margin:1.25rem 0 .1rem; }
+.exp h3{ font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,4.4vw,2.2rem); line-height:1.1; margin-bottom:.6rem; }
+.exp p{ color:var(--muted); max-width:26rem; }
+@media (hover:hover){ .exp:hover .media img{ transform:scale(1.045); } }
+@media (min-width:800px){
+  .exp-grid{ grid-template-columns:repeat(12,1fr); column-gap:2rem; row-gap:4.5rem; }
+  .exp:nth-child(1){ grid-column:1/8; }
+  .exp:nth-child(2){ grid-column:9/13; margin-top:7rem; }
+  .exp:nth-child(3){ grid-column:1/6; }
+  .exp:nth-child(4){ grid-column:7/13; margin-top:4rem; }
+  .exp:nth-child(2) .media,.exp:nth-child(3) .media{ aspect-ratio:3/4; }
+}
+
+/* Signature plates */
+.feat-grid{ display:grid; gap:3rem; }
+.feat .media{ aspect-ratio:5/6; }
+.feat-num{ font-family:var(--serif); font-style:italic; color:var(--gold-ink); font-size:1.3rem; }
+.feat-top{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin:1.1rem 0 .5rem; }
+.feat-price{ font-size:.95rem; font-weight:500; letter-spacing:.05em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.feat h3{ font-family:var(--serif); font-weight:500; font-size:clamp(1.65rem,4vw,2rem); line-height:1.1; margin-bottom:.6rem; }
+.feat p{ color:var(--muted); margin-bottom:.9rem; }
+@media (hover:hover){ .feat:hover .media img{ transform:scale(1.045); } }
+@media (min-width:560px) and (max-width:899px){ .feat-grid{ grid-template-columns:1fr 1fr; } .feat:nth-child(3){ grid-column:1/-1; } .feat:nth-child(3) .media{ aspect-ratio:16/10; } }
+@media (min-width:900px){
+  .feat-grid{ grid-template-columns:repeat(3,1fr); gap:2.5rem; align-items:start; }
+  .feat:nth-child(2){ margin-top:4rem; }
+}
+
+/* Menu */
+.menu-tools{ display:grid; gap:1rem; margin-bottom:clamp(2rem,5vw,3.5rem); }
+.filters{
+  display:flex; gap:.5rem; overflow-x:auto; padding:2px var(--pad) .6rem; margin-inline:calc(var(--pad) * -1);
+  scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.filters::-webkit-scrollbar{ display:none; }
+.chip{
+  flex:none; scroll-snap-align:center; min-height:46px; padding:0 1.2rem; background:transparent; border:1px solid var(--line);
+  font-size:.72rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; white-space:nowrap;
+  transition:background-color .3s, color .3s, border-color .3s;
+}
+.chip:hover{ border-color:var(--espresso); }
+.chip[aria-pressed="true"]{ background:var(--espresso); color:var(--ivory); border-color:var(--espresso); }
+.tools-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1.5rem; }
+.menu-status{ font-size:.8rem; letter-spacing:.1em; color:var(--muted); }
+.switch{ display:inline-flex; align-items:center; gap:.75rem; min-height:44px; cursor:pointer; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; font-weight:500; }
+.switch input{ position:absolute; opacity:0; width:1px; height:1px; }
+.switch-ui{ position:relative; width:46px; height:26px; border:1px solid var(--espresso); transition:background-color .3s; flex:none; }
+.switch-ui::after{ content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; background:var(--espresso); transition:transform .3s var(--ease), background-color .3s; }
+.switch input:checked + .switch-ui{ background:var(--veg); border-color:var(--veg); }
+.switch input:checked + .switch-ui::after{ transform:translateX(20px); background:var(--white); }
+.switch input:focus-visible + .switch-ui{ outline:2px solid var(--focus); outline-offset:3px; }
+
+.menu-group + .menu-group{ margin-top:clamp(3rem,7vw,5.5rem); }
+.menu-group-head{ display:flex; align-items:baseline; gap:1rem; margin-bottom:.5rem; padding-bottom:1rem; border-bottom:1px solid var(--espresso); }
+.menu-group-head h3{ font-family:var(--serif); font-weight:500; font-size:clamp(1.9rem,6vw,2.8rem); line-height:1; }
+.menu-group-head .count{ margin-left:auto; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+.dishes{ display:grid; column-gap:clamp(2rem,5vw,4.5rem); }
+.dish{ display:grid; grid-template-columns:76px 1fr; gap:1rem; padding:1.5rem 0; border-bottom:1px solid var(--line); align-items:start; }
+.dish-media{ aspect-ratio:3/4; }
+.dish-head{ display:flex; align-items:baseline; gap:.6rem; }
+.dish-name{ font-family:var(--serif); font-weight:600; font-size:1.3rem; line-height:1.15; }
+.dish-leader{ flex:1 1 .75rem; min-width:.75rem; height:0; border-bottom:1px dotted rgba(33,26,22,.45); transform:translateY(-.25em); }
+.dish-price{ font-size:.95rem; font-weight:500; letter-spacing:.03em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dish-desc{ margin-top:.4rem; font-size:.94rem; line-height:1.55; color:var(--muted); }
+.dish-meta{ display:flex; align-items:center; gap:.5rem; margin-top:.6rem; font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+.vm{ position:relative; flex:none; width:14px; height:14px; border:1.5px solid var(--veg); }
+.vm::after{ content:""; position:absolute; inset:2.5px; border-radius:50%; background:var(--veg); }
+.vm-non{ border-color:var(--err); }
+.vm-non::after{ background:var(--err); }
+.menu-note{ margin-top:3rem; padding-top:1.25rem; border-top:1px solid var(--line); font-size:.82rem; color:var(--muted); text-align:center; }
+.menu-empty{ padding:3rem 0; text-align:center; color:var(--muted); font-family:var(--serif); font-size:1.5rem; }
+.menu-group.enter{ animation:fadeUp .6s var(--ease) both; }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+@media (min-width:400px){ .dish{ grid-template-columns:88px 1fr; } }
+@media (min-width:720px){
+  .dishes{ grid-template-columns:1fr 1fr; }
+  .dish{ grid-template-columns:104px 1fr; gap:1.25rem; }
+  .dish-name{ font-size:1.4rem; }
+}
+@media (min-width:900px){
+  .menu-tools{ grid-template-columns:1fr auto; align-items:center; }
+  .filters{ flex-wrap:wrap; overflow:visible; margin-inline:0; padding:0; }
+  .tools-row{ justify-content:flex-end; flex-direction:column; align-items:flex-end; }
+}
+@media (hover:hover){ .dish:hover .dish-media img{ transform:scale(1.07); } }
+
+/* Gallery */
+.gallery{ display:grid; grid-template-columns:repeat(2,1fr); grid-auto-rows:7rem; gap:.5rem; }
+.gallery li{ min-width:0; min-height:0; }
+.g-item{ display:block; width:100%; height:100%; background:#2c221d; }
+.g-cap{
+  position:absolute; left:0; right:0; bottom:0; padding:2.2rem .9rem .8rem; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ivory);
+  background:linear-gradient(transparent, rgba(17,13,11,.85)); opacity:0; transform:translateY(8px); transition:opacity .4s, transform .4s var(--ease); pointer-events:none;
+}
+.g-item:focus-visible .g-cap{ opacity:1; transform:none; }
+@media (hover:hover){ .g-item:hover .g-cap{ opacity:1; transform:none; } .g-item:hover img{ transform:scale(1.06); } }
+.gallery li:nth-child(1){ grid-column:span 2; grid-row:span 2; }
+.gallery li:nth-child(2){ grid-row:span 2; }
+.gallery li:nth-child(3){ grid-row:span 3; }
+.gallery li:nth-child(5){ grid-row:span 2; }
+.gallery li:nth-child(6){ grid-row:span 2; }
+.gallery li:nth-child(7){ grid-column:span 2; grid-row:span 2; }
+.gallery li:nth-child(8){ grid-row:span 3; }
+.gallery li:nth-child(9){ grid-row:span 2; }
+.gallery li:nth-child(11){ grid-row:span 2; }
+.gallery li:nth-child(12){ grid-row:span 2; }
+@media (min-width:600px){ .gallery{ grid-auto-rows:9rem; gap:.75rem; } }
+@media (min-width:900px){
+  .gallery{ grid-template-columns:repeat(4,1fr); grid-auto-rows:9.5rem; }
+  .gallery li{ grid-column:auto !important; grid-row:auto !important; }
+  .gallery li:nth-child(1){ grid-area:1/1/4/3 !important; }
+  .gallery li:nth-child(2){ grid-area:1/3/3/4 !important; }
+  .gallery li:nth-child(3){ grid-area:1/4/4/5 !important; }
+  .gallery li:nth-child(4){ grid-area:3/3/4/4 !important; }
+  .gallery li:nth-child(5){ grid-area:4/1/6/2 !important; }
+  .gallery li:nth-child(6){ grid-area:4/2/6/4 !important; }
+  .gallery li:nth-child(7){ grid-area:4/4/5/5 !important; }
+  .gallery li:nth-child(8){ grid-area:5/4/6/5 !important; }
+  .gallery li:nth-child(9){ grid-area:6/1/9/3 !important; }
+  .gallery li:nth-child(10){ grid-area:6/3/9/4 !important; }
+  .gallery li:nth-child(11){ grid-area:6/4/9/5 !important; }
+  .gallery li:nth-child(12){ grid-area:9/1/10/5 !important; }
+}
+.gallery-note{ margin-top:1.5rem; font-size:.78rem; letter-spacing:.08em; color:var(--muted-dark); }
+
+/* Lightbox */
+.lb{ position:fixed; inset:0; z-index:400; background:rgba(17,13,11,.97); color:var(--ivory); animation:lbIn .3s ease both; --focus:var(--champagne); }
+@keyframes lbIn{ from{ opacity:0; } to{ opacity:1; } }
+.lb-stage{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:4.5rem 1rem 6.5rem; touch-action:pan-y; }
+.lb-img{ max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; opacity:0; transition:opacity .35s; }
+.lb-img.ready{ opacity:1; }
+.lb-msg{ position:absolute; text-align:center; color:var(--muted-dark); padding:2rem; }
+.lb-btn{
+  position:absolute; z-index:2; width:52px; height:52px; display:grid; place-items:center; padding:0;
+  background:rgba(33,26,22,.85); border:1px solid rgba(247,244,237,.35); color:var(--ivory); transition:background-color .3s, color .3s;
+}
+.lb-btn:hover{ background:var(--champagne); color:var(--espresso); border-color:var(--champagne); }
+.lb-btn svg{ width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:square; }
+.lb-close{ top:max(.75rem, env(safe-area-inset-top)); right:.75rem; }
+.lb-prev{ bottom:max(.9rem, env(safe-area-inset-bottom)); left:.75rem; }
+.lb-next{ bottom:max(.9rem, env(safe-area-inset-bottom)); right:.75rem; }
+.lb-info{ position:absolute; left:0; right:0; bottom:max(.9rem, env(safe-area-inset-bottom)); padding:0 5rem; min-height:52px; display:flex; flex-direction:column; justify-content:center; text-align:center; pointer-events:none; }
+.lb-count{ font-size:.68rem; letter-spacing:.24em; text-transform:uppercase; color:var(--champagne); }
+.lb-caption{ font-size:.86rem; line-height:1.35; color:var(--muted-dark); }
+.lb-top{ position:absolute; top:max(.75rem, env(safe-area-inset-top)); left:1rem; height:52px; display:flex; align-items:center; font-family:var(--serif); letter-spacing:.24em; text-transform:uppercase; font-size:1rem; color:var(--champagne); }
+@media (min-width:900px){
+  .lb-stage{ padding:5rem 7rem 5rem; }
+  .lb-prev,.lb-next{ top:50%; bottom:auto; transform:translateY(-50%); }
+  .lb-prev{ left:1.5rem; } .lb-next{ right:1.5rem; }
+  .lb-info{ padding:0 7rem; }
+}
+
+/* Reservations */
+.resv{ display:grid; background:var(--ivory); }
+.resv-visual{ position:relative; isolation:isolate; color:var(--ivory); display:flex; align-items:flex-end; padding:clamp(5rem,12vw,7rem) var(--pad) clamp(2.5rem,6vw,4rem); min-height:26rem; }
+.resv-visual .bg{ position:absolute; inset:0; z-index:-2; }
+.resv-visual::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(33,26,22,.55), rgba(33,26,22,.9)); }
+.resv-visual > div{ width:100%; max-width:34rem; }
+.resv-visual p{ color:#E8E0D2; }
+.hours{ margin-top:2rem; border-top:1px solid rgba(247,244,237,.25); }
+.hours div{ display:flex; justify-content:space-between; gap:1rem; padding:.7rem 0; border-bottom:1px solid rgba(247,244,237,.15); font-size:.9rem; }
+.hours dt{ color:var(--champagne); letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; padding-top:.15rem; }
+.hours dd{ text-align:right; }
+.hours-note{ margin-top:.8rem; font-size:.74rem; color:#CFC4B3; }
+.resv-form-wrap{ padding:clamp(3rem,7vw,5rem) var(--pad); }
+.resv-card{ width:100%; max-width:36rem; margin-inline:auto; }
+.demo-note{ display:flex; gap:.9rem; padding:1rem 1.1rem; margin-bottom:1.75rem; background:var(--beige); border-left:3px solid var(--olive); font-size:.88rem; color:var(--espresso); line-height:1.55; }
+.demo-note strong{ font-weight:500; }
+.form-grid{ display:grid; gap:1.25rem; }
+.field{ display:flex; flex-direction:column; gap:.45rem; min-width:0; }
+.field label{ font-size:.7rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; }
+.field label .req{ color:var(--err); }
+.field input,.field select,.field textarea{
+  width:100%; min-height:52px; padding:.75rem .95rem; font-size:1rem; line-height:1.4; background:var(--white); border:1px solid #BFB09A; border-radius:0;
+  appearance:none; -webkit-appearance:none; transition:border-color .25s, box-shadow .25s;
+}
+.field select{
+  padding-right:2.6rem;
+  background-image:linear-gradient(45deg,transparent 50%,var(--espresso) 50%),linear-gradient(135deg,var(--espresso) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size:6px 6px; background-repeat:no-repeat;
+}
+.field textarea{ min-height:7.5rem; resize:vertical; }
+.field input:hover,.field select:hover,.field textarea:hover{ border-color:var(--espresso); }
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{ outline:2px solid var(--focus); outline-offset:1px; border-color:var(--espresso); }
+.field [aria-invalid="true"]{ border-color:var(--err); box-shadow:inset 3px 0 0 var(--err); }
+.field-err{ min-height:0; font-size:.82rem; line-height:1.4; color:var(--err); }
+.field-err:not(:empty){ margin-top:.1rem; }
+.field-err:not(:empty)::before{ content:"! "; font-weight:500; }
+.field-hint{ font-size:.76rem; color:var(--muted); display:flex; justify-content:space-between; gap:1rem; }
+.form-status{ font-size:.9rem; color:var(--err); min-height:1.2rem; }
+.form-submit{ display:grid; gap:.9rem; margin-top:.5rem; }
+.form-submit .btn{ width:100%; }
+.form-fine{ font-size:.78rem; color:var(--muted); text-align:center; }
+@media (min-width:600px){ .two{ grid-template-columns:1fr 1fr; } }
+select option:disabled{ color:#9a8f82; }
+.confirm{ padding:2rem 1.5rem; background:var(--white); border:1px solid var(--line); border-top:3px solid var(--champagne); }
+.confirm:focus{ outline:none; }
+.confirm .tick{ width:48px; height:48px; border:1px solid var(--gold-ink); display:grid; place-items:center; margin-bottom:1.25rem; color:var(--gold-ink); }
+.confirm .tick svg{ width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; }
+.confirm h3{ font-family:var(--serif); font-weight:500; font-size:clamp(1.8rem,6vw,2.3rem); line-height:1.1; margin-bottom:.6rem; }
+.confirm .summary{ margin:1.5rem 0; border-top:1px solid var(--line); }
+.confirm .summary div{ display:flex; justify-content:space-between; gap:1.5rem; padding:.7rem 0; border-bottom:1px solid var(--line); font-size:.92rem; }
+.confirm .summary dt{ font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); padding-top:.2rem; }
+.confirm .summary dd{ text-align:right; font-weight:500; overflow-wrap:anywhere; }
+.confirm .actions{ display:grid; gap:.75rem; margin-top:1.5rem; }
+@media (min-width:520px){ .confirm{ padding:2.5rem; } .confirm .actions{ grid-template-columns:1fr 1fr; } }
+@media (min-width:960px){
+  .resv{ grid-template-columns:1fr 1fr; min-height:820px; }
+  .resv-visual{ padding-inline:clamp(2rem,5vw,5rem); }
+  .resv-form-wrap{ display:flex; align-items:center; padding-inline:clamp(2rem,5vw,5rem); }
+}
+
+/* Footer */
+.footer{ background:var(--espresso); color:var(--ivory); padding:clamp(4rem,9vw,7rem) 0 0; --focus:var(--champagne); }
+.footer-top{ display:grid; gap:3rem; padding-bottom:3.5rem; border-bottom:1px solid var(--line-dark); }
+.footer .wordmark{ align-items:flex-start; }
+.footer .wm-name{ font-size:clamp(1.5rem,7vw,2.3rem); }
+.footer .wm-tag{ display:block; font-size:.6rem; }
+.footer-blurb{ margin-top:1.25rem; max-width:22rem; color:var(--muted-dark); font-size:.95rem; }
+.footer-cols{ display:grid; gap:2.5rem 2rem; grid-template-columns:1fr; }
+.footer h3{ font-family:var(--sans); font-size:.7rem; font-weight:500; letter-spacing:.26em; text-transform:uppercase; color:var(--champagne); margin-bottom:1.1rem; }
+.footer li a,.footer address a{ display:inline-flex; min-height:34px; align-items:center; color:var(--ivory); transition:color .25s; }
+.footer li a:hover,.footer address a:hover{ color:var(--champagne); }
+.footer address{ font-style:normal; color:var(--muted-dark); font-size:.95rem; line-height:1.8; }
+.footer .hours-mini div{ display:flex; justify-content:space-between; gap:1rem; padding:.35rem 0; color:var(--muted-dark); font-size:.9rem; }
+.footer .hours-mini dt{ color:var(--ivory); }
+.footer .hours-mini dd{ text-align:right; }
+.social-note{ margin-top:.8rem; font-size:.74rem; color:var(--muted-dark); }
+.footer-bottom{ display:flex; flex-direction:column; gap:.6rem; padding:1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom)); font-size:.76rem; color:var(--muted-dark); }
+@media (min-width:560px){ .footer-cols{ grid-template-columns:1fr 1fr; } }
+@media (min-width:1000px){
+  .footer-top{ grid-template-columns:1fr 2fr; gap:5rem; }
+  .footer-cols{ grid-template-columns:repeat(4,auto); justify-content:space-between; }
+  .footer-bottom{ flex-direction:row; justify-content:space-between; }
+}
+
+/* Back to top */
+.to-top{
+  position:fixed; right:max(1rem, env(safe-area-inset-right)); bottom:max(1rem, env(safe-area-inset-bottom)); z-index:90; width:48px; height:48px; display:grid; place-items:center; padding:0;
+  background:var(--espresso); color:var(--champagne); border:1px solid var(--champagne);
+  opacity:0; visibility:hidden; transform:translateY(12px); transition:opacity .3s, transform .3s var(--ease), visibility 0s linear .3s, background-color .25s, color .25s; --focus:var(--champagne);
+}
+.to-top.show{ opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+.to-top:hover{ background:var(--champagne); color:var(--espresso); }
+.to-top svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:square; }
+
+/* 5. MOTION & UTILITIES ---------------------------------------------------- */
+.js .reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:var(--d,0s); }
+.js .reveal.in{ opacity:1; transform:none; }
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; transition-duration:.001ms !important; transition-delay:0s !important; }
+  .js .reveal{ opacity:1; transform:none; }
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Announcement -->
+<div class="announce" role="note">
+  <span><b>Autumn tasting evenings</b> · Thu – Sun<span class="more"> · A fictional concept restaurant</span></span>
+</div>
+
+<!-- Header + navigation -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="#home" aria-label="Royal Bites — The Art of Fine Dining. Back to top of page">
+      <span class="wm-name">Royal<i class="wm-gem" aria-hidden="true"></i>Bites</span>
+      <span class="wm-tag" aria-hidden="true">The Art of Fine Dining</span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span></button>
+
+    <nav class="nav-panel" id="nav-panel" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a class="nav-cta" href="#reservations">Reservations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-extra">
+        <p>Tuesday – Sunday · Lunch &amp; Dinner</p>
+        <p>Contact details on this site are placeholders.</p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- HERO -->
+<section class="hero on-dark" id="home" tabindex="-1" aria-labelledby="hero-title">
+  <div class="hero-media">
+    <img
+      src="https://images.pexels.com/photos/5491046/pexels-photo-5491046.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280"
+      srcset="https://images.pexels.com/photos/5491046/pexels-photo-5491046.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w, https://images.pexels.com/photos/5491046/pexels-photo-5491046.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w, https://images.pexels.com/photos/5491046/pexels-photo-5491046.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920 1920w"
+      sizes="100vw" width="1280" height="853" fetchpriority="high" decoding="async"
+      alt="A plated course of grilled steak with stuffed celery and fresh herbs on a restaurant table, a wine glass softly blurred behind.">
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow">The Art of Fine Dining</p>
+    <h1 id="hero-title"><span>An Art of Taste.</span> <span class="ital">A World of Its Own.</span></h1>
+    <p class="hero-copy">Where exceptional ingredients, thoughtful craftsmanship and timeless hospitality come together.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#reservations">Reserve a Table <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-light" href="#menu">Explore the Menu</a>
+    </div>
+    <div class="hero-foot">
+      <span>Tuesday – Sunday · Lunch &amp; Dinner</span>
+      <a class="scroll-cue" href="#philosophy">Scroll</a>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY / INTRODUCTION -->
+<section class="section" id="philosophy" aria-labelledby="philosophy-title">
+  <div class="wrap intro-grid">
+    <div class="reveal">
+      <p class="eyebrow">Our Philosophy</p>
+      <h2 class="h2" id="philosophy-title">A table set with <em>intention.</em></h2>
+      <div class="prose">
+        <p>Royal Bites is a concept built around a simple pairing: the discipline of contemporary European technique and the generosity of an Indian table. Sauces are made to be spooned, spices are ground for the day, and nothing reaches the plate without a reason.</p>
+      </div>
+      <ol class="principles">
+        <li><span class="n">01</span><div><h3>Ingredient first</h3><p>Seasonal produce, whole spices and honest seafood and meat, treated with restraint.</p></div></li>
+        <li><span class="n">02</span><div><h3>Craft over spectacle</h3><p>Slow braises, live-fire tandoor and patient sauces. Technique that stays out of the way.</p></div></li>
+        <li><span class="n">03</span><div><h3>Hospitality, unhurried</h3><p>Service paced to the conversation at the table rather than the clock on the wall.</p></div></li>
+      </ol>
+    </div>
+    <div class="intro-art reveal" style="--d:.1s">
+      <div class="media arch main"><img src="https://images.pexels.com/photos/36430088/pexels-photo-36430088.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="1125" loading="lazy" decoding="async" alt="A chef in a professional kitchen adding the final garnish to a gourmet dish."></div>
+      <div class="media small"><img src="https://images.pexels.com/photos/7705399/pexels-photo-7705399.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500" width="500" height="500" loading="lazy" decoding="async" alt="A close-up of a table set with lit candles, flowers and elegant glassware."></div>
+      <p class="fig"><b>Fig. 01</b>The final touch, at the pass</p>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="section story on-choc" id="story" aria-labelledby="story-title">
+  <div class="story-grid">
+    <div class="media story-visual reveal">
+      <img src="https://images.pexels.com/photos/30479386/pexels-photo-30479386.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" width="1100" height="1467" loading="lazy" decoding="async" alt="An elegant restaurant interior with a warm wooden ceiling and red leather seating.">
+    </div>
+    <div class="story-text reveal" style="--d:.1s">
+      <p class="eyebrow">Our Story</p>
+      <h2 class="h2" id="story-title">Two kitchens, <em>one room.</em></h2>
+      <div class="prose">
+        <p>The idea behind Royal Bites is a European dining room with an Indian heart. The tandoor sits as close to the heart of the kitchen as the pass: classical sauces share a table with slow-cooked dals and fragrant dum biryani.</p>
+        <p>This website is a portfolio concept. The restaurant, its menu and its people are imagined, which leaves us free to design the evening exactly as it should feel.</p>
+      </div>
+      <ol class="movements" aria-label="The evening in three movements">
+        <li><span class="n">I</span><div><h3>Arrival</h3><p>Warm light, a quiet room and something cold and aromatic in the glass.</p></div></li>
+        <li><span class="n">II</span><div><h3>The table</h3><p>Plates that arrive in sequence, each one answering the last.</p></div></li>
+        <li><span class="n">III</span><div><h3>The last course</h3><p>Something sweet, a pot of spiced tea, and no one asking you to leave.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <div class="sec-head split reveal">
+      <div>
+        <p class="eyebrow">The Experience</p>
+        <h2 class="h2" id="experience-title">Rooms made for <em>lingering.</em></h2>
+      </div>
+      <p class="lead">Four settings, each with its own pace. Choose the one that suits the evening you have in mind.</p>
+    </div>
+
+    <div class="exp-grid">
+      <article class="exp reveal">
+        <div class="media"><img src="https://images.pexels.com/photos/20184687/pexels-photo-20184687.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" width="1000" height="750" loading="lazy" decoding="async" alt="An upscale dining room with elegantly set tables, glassware and striped chairs."></div>
+        <span class="exp-num">01</span>
+        <h3>The Dining Room</h3>
+        <p>Linen-dressed tables and light that softens as the evening settles in.</p>
+      </article>
+      <article class="exp reveal" style="--d:.1s">
+        <div class="media"><img src="https://images.pexels.com/photos/5864598/pexels-photo-5864598.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" width="800" height="1067" loading="lazy" decoding="async" alt="An outdoor dinner table set with candles and tableware at sunset."></div>
+        <span class="exp-num">02</span>
+        <h3>The Candlelit Terrace</h3>
+        <p>An outdoor table at dusk, made for slower first courses and longer conversations.</p>
+      </article>
+      <article class="exp reveal">
+        <div class="media"><img src="https://images.pexels.com/photos/4253319/pexels-photo-4253319.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" width="800" height="1067" loading="lazy" decoding="async" alt="A chef in a professional kitchen finishing a plated dish with sauce."></div>
+        <span class="exp-num">03</span>
+        <h3>The Open Pass</h3>
+        <p>See plates finished a few feet away, where sauce meets garnish in the final seconds.</p>
+      </article>
+      <article class="exp reveal" style="--d:.1s">
+        <div class="media"><img src="https://images.pexels.com/photos/19343364/pexels-photo-19343364.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" width="1000" height="750" loading="lazy" decoding="async" alt="A dimly lit lounge with golden chandeliers hanging above tables and a stylish bar."></div>
+        <span class="exp-num">04</span>
+        <h3>The Lounge</h3>
+        <p>Golden pendants, deep seats and a considered list of drinks, before or after dinner.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE PLATES -->
+<section class="section on-beige" id="signatures" aria-labelledby="signatures-title">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;justify-items:center">
+      <div>
+        <p class="eyebrow">Signature Plates</p>
+        <h2 class="h2" id="signatures-title">Three dishes, <em>one idea.</em></h2>
+      </div>
+      <p class="lead">Selected from the menu: where technique and spice meet on the plate.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat reveal">
+        <div class="media arch"><img src="https://images.pexels.com/photos/11795607/pexels-photo-11795607.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" width="800" height="960" loading="lazy" decoding="async" alt="Herb-crusted lamb chops on a plate with vibrant garnish and sauce."></div>
+        <div class="feat-top"><span class="feat-num">No. 1</span><span class="feat-price">₹2,350</span></div>
+        <h3>Herb-Crusted Lamb Rack</h3>
+        <p>Rosemary and mustard crust, garlic jus and charred seasonal greens.</p>
+        <a class="link-arrow" href="#menu" data-cat="main">View in menu <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="feat reveal" style="--d:.1s">
+        <div class="media arch"><img src="https://images.pexels.com/photos/20408445/pexels-photo-20408445.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" width="800" height="960" loading="lazy" decoding="async" alt="Indian curry garnished with cream and herbs, served in a copper pan with spices around it."></div>
+        <div class="feat-top"><span class="feat-num">No. 2</span><span class="feat-price">₹1,150</span></div>
+        <h3>Copper-Pan Murgh Makhani</h3>
+        <p>Tandoori chicken in a silken tomato-butter sauce with fenugreek and cream.</p>
+        <a class="link-arrow" href="#menu" data-cat="indian">View in menu <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="feat reveal" style="--d:.2s">
+        <div class="media arch"><img src="https://images.pexels.com/photos/35021308/pexels-photo-35021308.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" width="800" height="960" loading="lazy" decoding="async" alt="Cheesecake topped with gulab jamun and caramel sauce."></div>
+        <div class="feat-top"><span class="feat-num">No. 3</span><span class="feat-price">₹580</span></div>
+        <h3>Gulab Jamun Cheesecake</h3>
+        <p>Baked cheesecake, rose-syrup gulab jamun and a ribbon of salted caramel.</p>
+        <a class="link-arrow" href="#menu" data-cat="desserts">View in menu <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="sec-head split reveal">
+      <div>
+        <p class="eyebrow">The Menu</p>
+        <h2 class="h2" id="menu-title">From the <em>kitchen.</em></h2>
+      </div>
+      <p class="lead">Twenty-four fictional dishes across six categories. Prices are shown in Indian rupees.</p>
+    </div>
+
+    <div class="menu-tools">
+      <div class="filters" id="filters" role="group" aria-label="Filter the menu by category">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="starters" aria-pressed="false">Starters</button>
+        <button class="chip" type="button" data-filter="main" aria-pressed="false">Main Course</button>
+        <button class="chip" type="button" data-filter="indian" aria-pressed="false">Indian Specialities</button>
+        <button class="chip" type="button" data-filter="continental" aria-pressed="false">Continental</button>
+        <button class="chip" type="button" data-filter="desserts" aria-pressed="false">Desserts</button>
+        <button class="chip" type="button" data-filter="beverages" aria-pressed="false">Beverages</button>
+      </div>
+      <div class="tools-row">
+        <label class="switch"><input type="checkbox" id="veg-only"><span class="switch-ui" aria-hidden="true"></span><span>Vegetarian only</span></label>
+        <p class="menu-status" id="menu-status" role="status" aria-live="polite">Showing all 24 dishes</p>
+      </div>
+    </div>
+
+    <div id="menu-list">
+
+      <!-- STARTERS -->
+      <section class="menu-group" data-cat="starters" aria-labelledby="g-starters">
+        <header class="menu-group-head"><h3 id="g-starters">Starters</h3><span class="count">4 dishes</span></header>
+        <ul class="dishes">
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/16922434/pexels-photo-16922434.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Seared scallops with peas, microgreens and lime on a textured plate."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Seared Scallops, Pea Velouté</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,150</span></div>
+            <p class="dish-desc">Golden scallops over sweet pea cream, lime zest and tender pea shoots.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/29173105/pexels-photo-29173105.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Herb-crusted paneer tikka served with chutney and salad on a plate."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Smoked Paneer Tikka</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹720</span></div>
+            <p class="dish-desc">Clay-oven paneer, mint hung curd, charred peppers and pickled red onion.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/24289165/pexels-photo-24289165.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="A shrimp appetiser elegantly plated with colourful vegetables and sauce."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Spiced Prawn, Charred Vegetables</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹980</span></div>
+            <p class="dish-desc">Tandoori-spiced prawns with seasonal vegetables, curry-leaf and citrus sauce.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/23644633/pexels-photo-23644633.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="An elegantly plated appetiser on a white plate in a restaurant setting."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Beetroot &amp; Chèvre</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹640</span></div>
+            <p class="dish-desc">Roasted beetroot, whipped goat’s cheese, candied walnut and balsamic pearls.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- MAIN COURSE -->
+      <section class="menu-group" data-cat="main" aria-labelledby="g-main">
+        <header class="menu-group-head"><h3 id="g-main">Main Course</h3><span class="count">4 dishes</span></header>
+        <ul class="dishes">
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/11795607/pexels-photo-11795607.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Herb-crusted lamb chops served with vibrant garnish and sauce."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Herb-Crusted Lamb Rack</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹2,350</span></div>
+            <p class="dish-desc">Rosemary and mustard crust, garlic jus and charred seasonal greens.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/6111928/pexels-photo-6111928.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="A gourmet chicken dish with wild rice, mushrooms and greens on a white plate."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Pan-Roasted Chicken Supreme</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,480</span></div>
+            <p class="dish-desc">Wild rice, forest mushrooms, tarragon cream and a crisp, golden skin.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/5395180/pexels-photo-5395180.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="A refined presentation of beef served with a roasted pepper."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Beef Tenderloin, Roasted Pepper</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹2,650</span></div>
+            <p class="dish-desc">Aged tenderloin, smoked pepper coulis, shallot confit and red wine reduction.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/34541595/pexels-photo-34541595.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Grilled paneer tikka with vegetables on an elegant black platter."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Charred Paneer Steak</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,380</span></div>
+            <p class="dish-desc">Thick-cut paneer from the tandoor, roasted tomato sauce and blistered vegetables.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- INDIAN SPECIALITIES -->
+      <section class="menu-group" data-cat="indian" aria-labelledby="g-indian">
+        <header class="menu-group-head"><h3 id="g-indian">Indian Specialities</h3><span class="count">4 dishes</span></header>
+        <ul class="dishes">
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/33643313/pexels-photo-33643313.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Dum aloo curry served in a traditional Indian bowl with fresh herbs."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Dum Aloo Kashmiri</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹780</span></div>
+            <p class="dish-desc">Baby potatoes in a fennel and ginger gravy, sealed and cooked slowly in the pot.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/37182513/pexels-photo-37182513.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Dal makhani finished with a swirl of cream and butter."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Dal Makhani, Overnight</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹690</span></div>
+            <p class="dish-desc">Black lentils simmered through the night with cultured butter and cream.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/20408445/pexels-photo-20408445.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Indian curry garnished with cream and herbs, served in a copper pan."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Copper-Pan Murgh Makhani</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,150</span></div>
+            <p class="dish-desc">Tandoori chicken in a silken tomato-butter sauce with fenugreek and cream.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/31537385/pexels-photo-31537385.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="A close-up of garnished biryani served with a boiled egg."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Royal Dum Biryani</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,280</span></div>
+            <p class="dish-desc">Aged basmati, saffron and whole spices layered with chicken, cooked under a dough seal.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- CONTINENTAL -->
+      <section class="menu-group" data-cat="continental" aria-labelledby="g-continental">
+        <header class="menu-group-head"><h3 id="g-continental">Continental</h3><span class="count">4 dishes</span></header>
+        <ul class="dishes">
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/5638527/pexels-photo-5638527.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Mushroom risotto served in an elegant setting with crispy toppings."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Wild Mushroom Risotto</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,090</span></div>
+            <p class="dish-desc">Carnaroli rice, porcini broth, truffle oil and crisp shallots.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/34433607/pexels-photo-34433607.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Seafood risotto garnished with mussels and shrimp on a white plate."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Saffron Seafood Risotto</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,690</span></div>
+            <p class="dish-desc">Prawns, mussels and squid in saffron stock, finished with lemon butter.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/15671371/pexels-photo-15671371.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="An artistic presentation of seafood with clams and herbs on a white plate."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Clams, Sea Bass &amp; Herb Broth</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,590</span></div>
+            <p class="dish-desc">Seared sea bass and clams in a light white-wine and fennel broth.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="false">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/3659862/pexels-photo-3659862.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Roast lamb with crispy kale and polenta, plated for fine dining."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Slow-Roast Lamb Shoulder</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹1,950</span></div>
+            <p class="dish-desc">Twelve-hour lamb, soft polenta, crisp kale and rosemary jus.</p>
+            <p class="dish-meta"><span class="vm vm-non" aria-hidden="true"></span>Non-vegetarian</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- DESSERTS -->
+      <section class="menu-group" data-cat="desserts" aria-labelledby="g-desserts">
+        <header class="menu-group-head"><h3 id="g-desserts">Desserts</h3><span class="count">4 dishes</span></header>
+        <ul class="dishes">
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/27972413/pexels-photo-27972413.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="An elegant chocolate dessert garnished with a flower on a white plate."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Dark Chocolate Marquise</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹620</span></div>
+            <p class="dish-desc">Silky dark chocolate, edible flowers and a cocoa nib crumble.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/35021308/pexels-photo-35021308.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Cheesecake topped with gulab jamun and caramel sauce."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Gulab Jamun Cheesecake</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹580</span></div>
+            <p class="dish-desc">Baked cheesecake, rose-syrup gulab jamun and a ribbon of salted caramel.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/7134298/pexels-photo-7134298.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Chocolate desserts topped with cherries, presented on white plates."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Chocolate &amp; Cherry Textures</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹640</span></div>
+            <p class="dish-desc">Warm chocolate sponge, cherry compote and vanilla cream.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/38579056/pexels-photo-38579056.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Gulab jamun served in a brass dish with garnishes."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Warm Gulab Jamun, Rose &amp; Almond</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹480</span></div>
+            <p class="dish-desc">Khoya dumplings in cardamom syrup with toasted almonds and dried rose.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- BEVERAGES -->
+      <section class="menu-group" data-cat="beverages" aria-labelledby="g-beverages">
+        <header class="menu-group-head"><h3 id="g-beverages">Beverages</h3><span class="count">4 dishes</span></header>
+        <ul class="dishes">
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/31141291/pexels-photo-31141291.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Classic Indian chai served in a glass on a wooden table."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Royal Masala Chai</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹320</span></div>
+            <p class="dish-desc">Assam leaf, green cardamom and fresh ginger, brewed with whole milk to order.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/36366519/pexels-photo-36366519.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Three vibrant drinks on a reflective black table, each with its own garnish."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Rose Petal Spritz</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹420</span></div>
+            <p class="dish-desc">Rose, lychee and sparkling soda over crushed ice. Alcohol-free.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/8551435/pexels-photo-8551435.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Three crafted drinks with lemon wedges and flowers."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Citrus Blossom Cooler</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹420</span></div>
+            <p class="dish-desc">Blood orange, lemon, elderflower and fresh mint. Alcohol-free.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+          <li class="dish" data-veg="true">
+            <div class="media dish-media arch"><img src="https://images.pexels.com/photos/36630828/pexels-photo-36630828.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=360" width="360" height="480" loading="lazy" decoding="async" alt="Two vibrant drinks with berries and ice on an elegant bar counter."></div>
+            <div><div class="dish-head"><h4 class="dish-name">Berry Hibiscus Cooler</h4><span class="dish-leader" aria-hidden="true"></span><span class="dish-price">₹450</span></div>
+            <p class="dish-desc">Hibiscus, mixed berries and ginger, served over clear ice. Alcohol-free.</p>
+            <p class="dish-meta"><span class="vm" aria-hidden="true"></span>Vegetarian</p></div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="menu-empty" id="menu-empty" hidden>No dishes match this selection.</p>
+    <p class="menu-note">All dishes and prices are fictional and shown for demonstration. Please tell your server about any allergies.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section on-dark" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="sec-head split reveal">
+      <div>
+        <p class="eyebrow">Gallery</p>
+        <h2 class="h2" id="gallery-title">Evening, in <em>frames.</em></h2>
+      </div>
+      <p class="lead">Plates, rooms, tables and the hands behind them. Tap any image to view it full screen.</p>
+    </div>
+
+    <ul class="gallery" id="gallery-grid">
+      <li><a class="g-item media" href="https://images.pexels.com/photos/7627408/pexels-photo-7627408.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="Plates and wine in a light, modern dining room"><img src="https://images.pexels.com/photos/7627408/pexels-photo-7627408.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="600" loading="lazy" decoding="async" alt="Various appetising dishes on white plates with glasses of wine on a wooden table in a modern restaurant."><span class="g-cap">Dining room</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/6605961/pexels-photo-6605961.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="Desserts with figs, ice cream and chocolate cake"><img src="https://images.pexels.com/photos/6605961/pexels-photo-6605961.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="700" height="1050" loading="lazy" decoding="async" alt="Desserts seen from above: ice cream near figs and chocolate cake decorated with syrup."><span class="g-cap">Desserts</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/10633476/pexels-photo-10633476.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="A chandelier-lit dining room seen through the window"><img src="https://images.pexels.com/photos/10633476/pexels-photo-10633476.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="700" height="1050" loading="lazy" decoding="async" alt="A luxurious restaurant interior with a chandelier and elegant chairs seen through a window."><span class="g-cap">Interior</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/3937246/pexels-photo-3937246.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="White candles on gold holders for a candlelit dinner"><img src="https://images.pexels.com/photos/3937246/pexels-photo-3937246.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" width="600" height="400" loading="lazy" decoding="async" alt="White candles in gold holders on a refined candlelit dinner table."><span class="g-cap">Table</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/4253312/pexels-photo-4253312.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="Two chefs plating a dish together"><img src="https://images.pexels.com/photos/4253312/pexels-photo-4253312.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="700" height="1050" loading="lazy" decoding="async" alt="Two chefs in aprons carefully plating a gourmet dish in a professional kitchen."><span class="g-cap">The kitchen</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/9792458/pexels-photo-9792458.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="An Indian spread of tandoori chicken and aromatic curries"><img src="https://images.pexels.com/photos/9792458/pexels-photo-9792458.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="735" loading="lazy" decoding="async" alt="An Indian food spread featuring vibrant tandoori chicken and aromatic curries."><span class="g-cap">Indian table</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/24868933/pexels-photo-24868933.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="Cocktails on a marble table at the bar"><img src="https://images.pexels.com/photos/24868933/pexels-photo-24868933.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" width="800" height="534" loading="lazy" decoding="async" alt="Close-up of colourful drinks with pineapple garnishes on a marble table in a bar."><span class="g-cap">Drinks</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/8164708/pexels-photo-8164708.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="Chocolate dessert with raspberries and blueberries"><img src="https://images.pexels.com/photos/8164708/pexels-photo-8164708.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="700" height="1056" loading="lazy" decoding="async" alt="A chocolate dessert with fresh raspberries and blueberries, drizzled with syrup."><span class="g-cap">Dessert</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/1327393/pexels-photo-1327393.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="A gourmet meal plated with vegetables and sauce"><img src="https://images.pexels.com/photos/1327393/pexels-photo-1327393.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="600" loading="lazy" decoding="async" alt="A luxurious gourmet meal elegantly plated with vegetables and sauce."><span class="g-cap">Plated</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/5706134/pexels-photo-5706134.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="A dining room under an ornate chandelier"><img src="https://images.pexels.com/photos/5706134/pexels-photo-5706134.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="700" height="1050" loading="lazy" decoding="async" alt="A luxurious dining room with an ornate chandelier and classic decor."><span class="g-cap">Interior</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/28377759/pexels-photo-28377759.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="Smooth chocolate dessert with a fresh strawberry"><img src="https://images.pexels.com/photos/28377759/pexels-photo-28377759.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="700" height="1050" loading="lazy" decoding="async" alt="A smooth chocolate dessert paired with a fresh strawberry."><span class="g-cap">Dessert</span></a></li>
+      <li><a class="g-item media" href="https://images.pexels.com/photos/2387675/pexels-photo-2387675.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-caption="A spacious restaurant with wooden tables"><img src="https://images.pexels.com/photos/2387675/pexels-photo-2387675.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" width="1200" height="800" loading="lazy" decoding="async" alt="A spacious restaurant with stylish interior design, wooden tables and diners enjoying a meal."><span class="g-cap">The room</span></a></li>
+    </ul>
+    <p class="gallery-note">Photography by independent photographers via Pexels. Images are used for demonstration.</p>
+  </div>
+</section>
+
+<!-- RESERVATIONS -->
+<section class="resv" id="reservations" aria-labelledby="resv-title">
+  <div class="resv-visual on-dark">
+    <div class="media bg"><img src="https://images.pexels.com/photos/39758033/pexels-photo-39758033.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" width="1200" height="675" loading="lazy" decoding="async" alt="An elegant restaurant table with wine glasses and subtle lighting."></div>
+    <div class="reveal">
+      <p class="eyebrow">Reservations</p>
+      <h2 class="h2" id="resv-title">Reserve your <em>evening.</em></h2>
+      <p>Tell us when you would like to dine and we will show you how a request could look. Our room is closed on Mondays.</p>
+      <dl class="hours">
+        <div><dt>Tue – Fri</dt><dd>Lunch &amp; Dinner</dd></div>
+        <div><dt>Sat – Sun</dt><dd>12:30 pm – 11:00 pm</dd></div>
+        <div><dt>Last seating</dt><dd>10:00 pm</dd></div>
+      </dl>
+      <p class="hours-note">Placeholder hours for a fictional restaurant.</p>
+    </div>
+  </div>
+
+  <div class="resv-form-wrap">
+    <div class="resv-card">
+      <div class="demo-note" role="note">
+        <span aria-hidden="true">◆</span>
+        <p><strong>Demonstration only.</strong> This static page cannot send a reservation to a restaurant. Real bookings need a backend or a booking service connected to a real venue.</p>
+      </div>
+
+      <form id="resv-form" novalidate aria-describedby="form-status" autocomplete="on">
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" maxlength="80">
+            <p class="field-err" id="f-name-err"></p>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="f-email-err" maxlength="120">
+              <p class="field-err" id="f-email-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required aria-describedby="f-phone-err" maxlength="20">
+              <p class="field-err" id="f-phone-err"></p>
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="f-date">Reservation date <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-date" name="date" type="date" required aria-describedby="f-date-err">
+              <p class="field-err" id="f-date-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-time">Preferred time <span class="req" aria-hidden="true">*</span></label>
+              <select id="f-time" name="time" required aria-describedby="f-time-err">
+                <option value="">Select a time</option>
+                <optgroup label="Lunch">
+                  <option value="12:30">12:30 pm</option><option value="13:00">1:00 pm</option><option value="13:30">1:30 pm</option><option value="14:00">2:00 pm</option><option value="14:30">2:30 pm</option>
+                </optgroup>
+                <optgroup label="Dinner">
+                  <option value="18:30">6:30 pm</option><option value="19:00">7:00 pm</option><option value="19:30">7:30 pm</option><option value="20:00">8:00 pm</option><option value="20:30">8:30 pm</option><option value="21:00">9:00 pm</option><option value="21:30">9:30 pm</option><option value="22:00">10:00 pm</option>
+                </optgroup>
+              </select>
+              <p class="field-err" id="f-time-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-guests">Number of guests <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-guests" name="guests" required aria-describedby="f-guests-err">
+              <option value="">Select guests</option>
+              <option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option>
+              <option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option>
+              <option value="10+">More than 10 (private dining enquiry)</option>
+            </select>
+            <p class="field-err" id="f-guests-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-notes">Special requests</label>
+            <textarea id="f-notes" name="notes" maxlength="400" aria-describedby="f-notes-hint f-notes-err" placeholder="Celebrations, dietary needs, seating preferences"></textarea>
+            <p class="field-hint" id="f-notes-hint"><span>Optional</span><span id="notes-count" aria-live="off">0 / 400</span></p>
+            <p class="field-err" id="f-notes-err"></p>
+          </div>
+        </div>
+        <div class="form-submit">
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="btn btn-dark" id="submit-btn" type="submit"><span class="label">Preview my request</span> <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-fine">Nothing is sent or stored. This form is a design demonstration.</p>
+        </div>
+        <noscript><p class="form-status">JavaScript is needed to preview this demonstration form.</p></noscript>
+      </form>
+
+      <div class="confirm" id="confirm" tabindex="-1" hidden>
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+        <p class="eyebrow">Request preview</p>
+        <h3 id="confirm-title">Thank you.</h3>
+        <p class="lead" style="font-size:1rem">Here is how your request would read. <strong style="font-weight:500;color:var(--espresso)">No reservation has been made</strong>, nothing was sent to a restaurant and no table is being held. A live version would require a backend or booking service.</p>
+        <dl class="summary" id="confirm-summary"></dl>
+        <div class="actions">
+          <button class="btn btn-line" type="button" id="edit-btn">Edit request</button>
+          <button class="btn btn-dark" type="button" id="new-btn">Start again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER / CONTACT -->
+<footer class="footer on-dark" id="contact" aria-labelledby="footer-title">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="wordmark" href="#home" aria-label="Royal Bites — back to top of page">
+          <span class="wm-name" id="footer-title">Royal<i class="wm-gem" aria-hidden="true"></i>Bites</span>
+          <span class="wm-tag" aria-hidden="true">The Art of Fine Dining</span>
+        </a>
+        <p class="footer-blurb">A fictional luxury hospitality concept, created as a design and development portfolio demonstration.</p>
+      </div>
+      <div class="footer-cols">
+        <nav aria-label="Footer">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reservations">Reservations</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3>Visit</h3>
+          <address>
+            1 Placeholder Avenue<br>Your City, State 000000<br>India<br>
+            <a href="tel:+910000000000">+91 00000 00000</a><br>
+            <a href="mailto:hello@example.com">hello@example.com</a>
+          </address>
+          <p class="social-note">Placeholder contact details.</p>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <dl class="hours-mini">
+            <div><dt>Mon</dt><dd>Closed</dd></div>
+            <div><dt>Tue – Fri</dt><dd>12:30 – 3:00, 6:30 – 11:00</dd></div>
+            <div><dt>Sat – Sun</dt><dd>12:30 – 11:00</dd></div>
+          </dl>
+          <p class="social-note">Placeholder hours.</p>
+        </div>
+        <div>
+          <h3>Follow</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram (demo link)</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook (demo link)</a></li>
+            <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest (demo link)</a></li>
+          </ul>
+          <p class="social-note">These open each platform’s homepage. There are no real Royal Bites accounts.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Royal Bites. A fictional concept for portfolio demonstration. Not a real restaurant.</p>
+      <p>Photography via Pexels contributors.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 11.5l7-7 7 7"/></svg>
+</button>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lb-top" aria-hidden="true">Royal Bites</div>
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close image viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="lb-stage" id="lb-stage">
+    <img class="lb-img" id="lb-img" alt="">
+    <p class="lb-msg" id="lb-msg" hidden>This image could not be loaded. Check your connection and try again.</p>
+  </div>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <div class="lb-info">
+    <span class="lb-count" id="lb-count" aria-live="polite"></span>
+    <span class="lb-caption" id="lb-caption"></span>
+  </div>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- image fallback (failed images keep a graceful brand tile) ---------- */
+  function markFail(img) {
+    var box = img.closest ? img.closest('.media') : null;
+    if (box) box.classList.add('img-fail');
+  }
+  document.addEventListener('error', function (e) {
+    if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('lb-img')) markFail(e.target);
+  }, true);
+  $$('img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) markFail(img);
+  });
+
+  /* ---------- scroll reveal ---------- */
+  var revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- header, mobile menu, active link ---------- */
+  var header = $('#site-header');
+  var toggle = $('#nav-toggle');
+  var panel  = $('#nav-panel');
+  var toTop  = $('#to-top');
+  var menuOpen = false;
+
+  function setMenu(open) {
+    menuOpen = open;
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('lock', open);
+  }
+  toggle.addEventListener('click', function () { setMenu(!menuOpen); });
+  $$('a', panel).forEach(function (a) {
+    a.addEventListener('click', function () { if (menuOpen) setMenu(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!menuOpen) return;
+    if (e.key === 'Escape') { setMenu(false); toggle.focus(); return; }
+    if (e.key === 'Tab') {
+      var f = $$('a, button', header).filter(function (el) { return el.offsetParent !== null || el === toggle; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('resize', function () { if (menuOpen && window.innerWidth >= 1100) setMenu(false); });
+
+  var navLinks = $$('.nav-list a[href^="#"]');
+  var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+
+  function updateActive() {
+    var line = header.offsetHeight + 120;
+    var current = 0;
+    sections.forEach(function (s, i) {
+      if (s && s.getBoundingClientRect().top <= line) current = i;
+    });
+    var atBottom = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4;
+    if (atBottom) current = sections.length - 1;
+    navLinks.forEach(function (a, i) {
+      var on = i === current;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.pageYOffset;
+      header.classList.toggle('is-solid', y > 40);
+      toTop.classList.toggle('show', y > 800);
+      updateActive();
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', onScroll);
+  onScroll();
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    var home = $('#home');
+    if (home) home.focus({ preventScroll: true });
+  });
+
+  /* ---------- menu filters ---------- */
+  var chips   = $$('.chip');
+  var groups  = $$('.menu-group');
+  var vegOnly = $('#veg-only');
+  var statusEl = $('#menu-status');
+  var emptyEl  = $('#menu-empty');
+  var state = { cat: 'all', veg: false };
+
+  function applyFilter(animate) {
+    var total = 0;
+    groups.forEach(function (g) {
+      var catOk = state.cat === 'all' || g.getAttribute('data-cat') === state.cat;
+      var count = 0;
+      $$('.dish', g).forEach(function (d) {
+        var ok = !state.veg || d.getAttribute('data-veg') === 'true';
+        d.hidden = !ok;
+        if (ok) count++;
+      });
+      var show = catOk && count > 0;
+      g.hidden = !show;
+      var c = $('.count', g);
+      if (c) c.textContent = count + (count === 1 ? ' dish' : ' dishes');
+      if (show) {
+        total += count;
+        g.classList.add('in');
+        if (animate && !reduceMotion) {
+          g.classList.remove('enter');
+          void g.offsetWidth;
+          g.classList.add('enter');
+        }
+      }
+    });
+    emptyEl.hidden = total !== 0;
+    var label = state.cat === 'all' ? 'all categories' : $('.chip[data-filter="' + state.cat + '"]').textContent;
+    statusEl.textContent = 'Showing ' + total + (total === 1 ? ' dish' : ' dishes') +
+      (state.cat === 'all' ? '' : ' in ' + label) + (state.veg ? ', vegetarian only' : '');
+    if (state.cat === 'all' && !state.veg) statusEl.textContent = 'Showing all ' + total + ' dishes';
+  }
+
+  function setCategory(cat, animate) {
+    state.cat = cat;
+    chips.forEach(function (c) {
+      var on = c.getAttribute('data-filter') === cat;
+      c.setAttribute('aria-pressed', String(on));
+      if (on && animate) {
+        try { c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (e) {}
+      }
+    });
+    applyFilter(animate);
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { setCategory(c.getAttribute('data-filter'), true); });
+  });
+  vegOnly.addEventListener('change', function () { state.veg = vegOnly.checked; applyFilter(true); });
+  $$('[data-cat]', document).forEach(function (link) {
+    if (link.tagName !== 'A') return;
+    link.addEventListener('click', function () { setCategory(link.getAttribute('data-cat'), false); });
+  });
+
+  /* ---------- gallery lightbox ---------- */
+  var items   = $$('#gallery-grid .g-item');
+  var lb      = $('#lb');
+  var lbImg   = $('#lb-img');
+  var lbMsg   = $('#lb-msg');
+  var lbCount = $('#lb-count');
+  var lbCap   = $('#lb-caption');
+  var lbClose = $('#lb-close');
+  var lbPrev  = $('#lb-prev');
+  var lbNext  = $('#lb-next');
+  var lbStage = $('#lb-stage');
+  var lbIndex = 0;
+  var lbOpen  = false;
+  var lbTrigger = null;
+
+  function preload(i) {
+    var n = (i + items.length) % items.length;
+    var p = new Image();
+    p.src = items[n].getAttribute('href');
+  }
+  function showImage(i) {
+    lbIndex = (i + items.length) % items.length;
+    var a = items[lbIndex];
+    var thumb = $('img', a);
+    lbImg.classList.remove('ready');
+    lbMsg.hidden = true;
+    lbImg.onload = function () { lbImg.classList.add('ready'); };
+    lbImg.onerror = function () { lbMsg.hidden = false; };
+    lbImg.alt = thumb ? thumb.alt : '';
+    lbImg.src = a.getAttribute('href');
+    lbCount.textContent = (lbIndex + 1) + ' / ' + items.length;
+    lbCap.textContent = a.getAttribute('data-caption') || '';
+    preload(lbIndex + 1);
+    preload(lbIndex - 1);
+  }
+  function openLightbox(i, trigger) {
+    lbTrigger = trigger || null;
+    lbOpen = true;
+    lb.hidden = false;
+    document.body.classList.add('lock');
+    showImage(i);
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    if (!lbOpen) return;
+    lbOpen = false;
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    if (!menuOpen) document.body.classList.remove('lock');
+    if (lbTrigger) lbTrigger.focus();
+  }
+  items.forEach(function (a, i) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openLightbox(i, a); });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', function () { showImage(lbIndex - 1); });
+  lbNext.addEventListener('click', function () { showImage(lbIndex + 1); });
+  lbStage.addEventListener('click', function (e) { if (e.target === lbStage) closeLightbox(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lbOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); showImage(lbIndex - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); showImage(lbIndex + 1); }
+    else if (e.key === 'Tab') {
+      var f = [lbClose, lbPrev, lbNext];
+      var idx = f.indexOf(document.activeElement);
+      e.preventDefault();
+      if (e.shiftKey) f[(idx <= 0 ? f.length : idx) - 1].focus();
+      else f[(idx + 1) % f.length].focus();
+    }
+  });
+
+  var tx = 0, ty = 0, tracking = false;
+  lbStage.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tracking = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  lbStage.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) showImage(lbIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* ---------- reservation form (demonstration only) ---------- */
+  var form     = $('#resv-form');
+  var confirmEl = $('#confirm');
+  var submitBtn = $('#submit-btn');
+  var formStatus = $('#form-status');
+  var submitting = false;
+
+  var dateEl = $('#f-date'), timeEl = $('#f-time');
+  var letters;
+  try { letters = new RegExp('\\p{L}{2}', 'u'); } catch (err) { letters = /[A-Za-z]{2}/; }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+    return d;
+  }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function maxDate() { var t = today(); t.setDate(t.getDate() + 180); return t; }
+
+  dateEl.min = toISO(today());
+  dateEl.max = toISO(maxDate());
+
+  function slotPassed(value, dateObj) {
+    // Only relevant when the chosen date is today: allow bookings at least 60 minutes ahead
+    var t = today();
+    if (!dateObj || dateObj.getTime() !== t.getTime()) return false;
+    var parts = value.split(':');
+    var slot = new Date(t.getFullYear(), t.getMonth(), t.getDate(), +parts[0], +parts[1]);
+    return slot.getTime() < Date.now() + 60 * 60 * 1000;
+  }
+  function refreshTimeOptions() {
+    var d = parseISO(dateEl.value);
+    $$('option', timeEl).forEach(function (o) {
+      if (!o.value) return;
+      o.disabled = slotPassed(o.value, d);
+    });
+    if (timeEl.value && timeEl.options[timeEl.selectedIndex].disabled) timeEl.value = '';
+  }
+
+  var rules = {
+    'f-name': function (v) {
+      v = v.trim();
+      if (!v) return 'Please enter your full name.';
+      if (!letters.test(v)) return 'Please enter your name using letters.';
+      if (v.length > 80) return 'Please keep your name under 80 characters.';
+      return '';
+    },
+    'f-email': function (v) {
+      v = v.trim();
+      if (!v) return 'Please enter your email address.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Please enter a valid email, for example name@example.com.';
+      return '';
+    },
+    'f-phone': function (v) {
+      var c = v.replace(/[\s().-]/g, '');
+      if (!c) return 'Please enter your phone number.';
+      if (/^(\+91|91|0)?[6-9]\d{9}$/.test(c) || /^\+\d{8,15}$/.test(c)) return '';
+      return 'Please enter a valid phone number, for example +91 98765 43210.';
+    },
+    'f-date': function (v) {
+      if (!v) return 'Please choose a reservation date.';
+      var d = parseISO(v);
+      if (!d) return 'Please enter a valid date.';
+      if (d < today()) return 'That date has passed. Please choose today or a later date.';
+      if (d > maxDate()) return 'Requests can be made up to six months ahead.';
+      if (d.getDay() === 1) return 'We are closed on Mondays. Please choose another day.';
+      return '';
+    },
+    'f-time': function (v) {
+      if (!v) return 'Please choose a preferred time.';
+      if (slotPassed(v, parseISO(dateEl.value))) return 'That time is too soon. Please choose a later time or another date.';
+      return '';
+    },
+    'f-guests': function (v) {
+      if (!v) return 'Please select the number of guests.';
+      return '';
+    },
+    'f-notes': function (v) {
+      if (v.length > 400) return 'Please keep special requests under 400 characters.';
+      return '';
+    }
+  };
+
+  function validateField(id) {
+    var el = document.getElementById(id);
+    var msg = rules[id](el.value);
+    var err = document.getElementById(id + '-err');
+    err.textContent = msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return !msg;
+  }
+
+  Object.keys(rules).forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('blur', function () { if (el.value !== '' || el.getAttribute('aria-invalid')) validateField(id); });
+    var evt = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(evt, function () {
+      if (el.getAttribute('aria-invalid') === 'true') validateField(id);
+    });
+  });
+  dateEl.addEventListener('change', function () {
+    refreshTimeOptions();
+    validateField('f-date');
+    if (timeEl.getAttribute('aria-invalid') === 'true') validateField('f-time');
+  });
+  var notes = $('#f-notes'), count = $('#notes-count');
+  notes.addEventListener('input', function () { count.textContent = notes.value.length + ' / 400'; });
+
+  function fmtDate(s) {
+    var d = parseISO(s);
+    try { return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return s; }
+  }
+  function row(dl, k, v) {
+    var wrap = document.createElement('div');
+    var dt = document.createElement('dt'); dt.textContent = k;
+    var dd = document.createElement('dd'); dd.textContent = v;
+    wrap.appendChild(dt); wrap.appendChild(dd); dl.appendChild(wrap);
+  }
+  function showConfirmation() {
+    var dl = $('#confirm-summary');
+    dl.textContent = '';
+    var first = $('#f-name').value.trim().split(/\s+/)[0];
+    $('#confirm-title').textContent = 'Thank you, ' + first + '.';
+    row(dl, 'Date', fmtDate(dateEl.value));
+    row(dl, 'Time', timeEl.options[timeEl.selectedIndex].text);
+    var g = $('#f-guests').value;
+    row(dl, 'Guests', g === '10+' ? 'More than 10 (private dining enquiry)' : g + (g === '1' ? ' guest' : ' guests'));
+    row(dl, 'Name', $('#f-name').value.trim());
+    row(dl, 'Email', $('#f-email').value.trim());
+    row(dl, 'Phone', $('#f-phone').value.trim());
+    if (notes.value.trim()) row(dl, 'Requests', notes.value.trim());
+    form.hidden = true;
+    confirmEl.hidden = false;
+    confirmEl.focus();
+  }
+  function resetSubmitState() {
+    submitting = false;
+    submitBtn.disabled = false;
+    submitBtn.removeAttribute('aria-busy');
+    $('.label', submitBtn).textContent = 'Preview my request';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) return;                       // blocks duplicate submissions
+    refreshTimeOptions();
+    var firstBad = null;
+    Object.keys(rules).forEach(function (id) {
+      if (!validateField(id) && !firstBad) firstBad = document.getElementById(id);
+    });
+    if (firstBad) {
+      formStatus.textContent = 'Please correct the highlighted fields.';
+      firstBad.focus();
+      return;
+    }
+    formStatus.textContent = '';
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.setAttribute('aria-busy', 'true');
+    $('.label', submitBtn).textContent = 'Preparing preview…';
+    setTimeout(function () { resetSubmitState(); showConfirmation(); }, 1000);
+  });
+
+  $('#edit-btn').addEventListener('click', function () {
+    confirmEl.hidden = true;
+    form.hidden = false;
+    $('#f-name').focus();
+  });
+  $('#new-btn').addEventListener('click', function () {
+    form.reset();
+    count.textContent = '0 / 400';
+    $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    $$('.field-err', form).forEach(function (p) { p.textContent = ''; });
+    formStatus.textContent = '';
+    refreshTimeOptions();
+    confirmEl.hidden = true;
+    form.hidden = false;
+    $('#f-name').focus();
+  });
+
+  refreshTimeOptions();
+  applyFilter(false);
+})();
+</script>
+</body>
+</html>
